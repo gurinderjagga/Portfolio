@@ -1,0 +1,47 @@
+:root {
+  /* Warm Sand Palette */
+  --bg-base: #f5f0e8;
+  --bg-surface: #fcfaf5;
+  --bg-card: #ede5d8;
+  --bg-card-hover: #e5dac9;
+  --bg-glass: rgba(245, 240, 232, 0.88);
+
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.25);
+
+  --emerald: #047857;
+  --emerald-soft: rgba(4, 120, 87, 0.1);
+
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+
+  --border-subtle: rgba(28, 25, 23, 0.1);
+  --border-strong: rgba(28, 25, 23, 0.2);
+  --tag-bg: rgba(28, 25, 23, 0.05);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1100px;
+  --nav-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  /* Z-index */
+  --z-base: 1;
+  --z-nav: 40;
+  --z-modal: 80;
+  --z-skip: 100;
+}
