@@ -1,10 +1,37 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolio';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>('#projects');
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 32, restDelta: 0.001 });
+
+  useEffect(() => {
+    const sectionIds = NAV_ITEMS.map((item) => item.href.replace('#', ''));
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveHref(`#${id}`);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' },
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -24,7 +51,11 @@ export function Navbar() {
 
         <nav className="nav-desktop" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <a
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${activeHref === item.href ? 'nav-link-active' : ''}`}
+            >
               {item.label}
             </a>
           ))}
@@ -52,6 +83,8 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
 
       <AnimatePresence>
         {menuOpen && (

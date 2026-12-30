@@ -45,8 +45,23 @@
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link-active {
   color: var(--text-primary);
+}
+
+.nav-link-active {
+  color: var(--accent);
+}
+
+.scroll-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0% 50%;
 }
 
 .nav-actions {
@@ -119,7 +134,7 @@
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
-  align-items: center;
+  align-items: start;
   gap: 44px;
 }
 
@@ -183,17 +198,66 @@
 .hero-bento {
   display: flex;
   flex-direction: column;
+  min-height: 412px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   overflow: hidden;
 }
 
+.hero-bento-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-bento-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.hero-bento-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}
+
+.spec-tab {
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.spec-tab:hover {
+  color: var(--text-primary);
+}
+
+.spec-tab-active {
+  background: var(--bg-surface);
+  color: var(--accent);
+}
+
 .hero-bento-row {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
-  padding: 16px 20px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -246,14 +310,13 @@
 }
 
 .filter-pill {
+  position: relative;
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .filter-pill:hover {
@@ -261,8 +324,20 @@
 }
 
 .filter-pill-active {
-  background: var(--text-primary);
   color: var(--bg-base);
+}
+
+.filter-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--text-primary);
+  z-index: 0;
+}
+
+.filter-pill-label {
+  position: relative;
+  z-index: 1;
 }
 
 .projects-list {

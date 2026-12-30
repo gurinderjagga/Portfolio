@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MotionConfig } from 'framer-motion';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { MotionConfig, motion } from 'framer-motion';
+import { ArrowUpRight, Mail, MapPin, Terminal } from 'lucide-react';
 import {
   COURSEWORK,
   EDUCATION,
@@ -24,6 +24,7 @@ const FILTER_OPTIONS: ProjectFilter[] = ['All', 'Full-Stack', 'Marketplace', 'Fr
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
+  const [specTab, setSpecTab] = useState<'stack' | 'systems'>('stack');
 
   const filteredProjects =
     activeFilter === 'All'
@@ -92,30 +93,88 @@ export default function App() {
                 </div>
 
                 <aside className="hero-bento" aria-label="Technical overview">
-                  <div className="hero-bento-row">
-                    <span className="hero-bento-label mono">Primary Stack</span>
-                    <span className="hero-bento-value">
-                      React 19 · Node / Express · Flask · PostgreSQL · Supabase
+                  <div className="hero-bento-header">
+                    <span className="hero-bento-title mono">
+                      <Terminal size={13} />
+                      gurinder.spec
                     </span>
+                    <div className="hero-bento-tabs" role="tablist" aria-label="Overview tabs">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={specTab === 'stack'}
+                        className={`spec-tab mono ${specTab === 'stack' ? 'spec-tab-active' : ''}`}
+                        onClick={() => setSpecTab('stack')}
+                      >
+                        Stack
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={specTab === 'systems'}
+                        className={`spec-tab mono ${specTab === 'systems' ? 'spec-tab-active' : ''}`}
+                        onClick={() => setSpecTab('systems')}
+                      >
+                        Systems
+                      </button>
+                    </div>
                   </div>
-                  <div className="hero-bento-row">
-                    <span className="hero-bento-label mono">Security &amp; Data</span>
-                    <span className="hero-bento-value">
-                      httpOnly JWT · RBAC · PostgreSQL RLS · FOR UPDATE locks
-                    </span>
-                  </div>
-                  <div className="hero-bento-row">
-                    <span className="hero-bento-label mono">Testing</span>
-                    <span className="hero-bento-value">
-                      19+ integration test files against real HTTP &amp; PostgreSQL
-                    </span>
-                  </div>
-                  <div className="hero-bento-row">
-                    <span className="hero-bento-label mono">Education</span>
-                    <span className="hero-bento-value">
-                      B.C.A. (2023–2026) · M.C.A. (Expected 2028), Panjab University
-                    </span>
-                  </div>
+
+                  {specTab === 'stack' ? (
+                    <>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Frontend</span>
+                        <span className="hero-bento-value">
+                          React 19 · Vite · Tailwind CSS · Framer Motion
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Backend</span>
+                        <span className="hero-bento-value">
+                          Node.js · Express · Flask · PHP · REST APIs
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Databases</span>
+                        <span className="hero-bento-value">
+                          PostgreSQL · Supabase · MySQL
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Education</span>
+                        <span className="hero-bento-value">
+                          B.C.A. (2023–2026) · M.C.A. (Expected 2028), Panjab University
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Transactions</span>
+                        <span className="hero-bento-value">
+                          Atomic stock deduction with PostgreSQL FOR UPDATE row locks
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Auth &amp; Access</span>
+                        <span className="hero-bento-value">
+                          httpOnly JWT cookies · Live session checks · RBAC · DB-level RLS
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Integration Tests</span>
+                        <span className="hero-bento-value">
+                          19+ test files against real HTTP &amp; PostgreSQL concurrency
+                        </span>
+                      </div>
+                      <div className="hero-bento-row">
+                        <span className="hero-bento-label mono">Shipped Tooling</span>
+                        <span className="hero-bento-value">
+                          PDFKit invoice streams · Admin dashboards · Formspree · Vercel
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </aside>
               </div>
             </div>
@@ -142,7 +201,14 @@ export default function App() {
                       className={`filter-pill ${activeFilter === option ? 'filter-pill-active' : ''}`}
                       onClick={() => setActiveFilter(option)}
                     >
-                      {option}
+                      {activeFilter === option && (
+                        <motion.span
+                          layoutId="project-filter-pill"
+                          className="filter-pill-bg"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="filter-pill-label">{option}</span>
                     </button>
                   ))}
                 </div>

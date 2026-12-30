@@ -9,6 +9,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 20px);
+  scrollbar-gutter: stable;
   overflow-x: clip;
   background-color: var(--bg-base);
 }
@@ -19,10 +20,16 @@ body {
   line-height: 1.65;
   color: var(--text-primary);
   background-color: var(--bg-base);
+  accent-color: var(--accent);
   min-height: 100dvh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-surface);
 }
 
 #root {
